@@ -7,7 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.movino.homeUI.MainHomeScreen
+import com.example.movino.splash.Home
+import com.example.movino.splash.Splash
+import com.example.movino.splash.SplashScreen
 import com.example.movino.ui.theme.MovinoTheme
 
 class MainActivity : ComponentActivity() {
@@ -15,9 +21,27 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val navController = rememberNavController()
+
             MovinoTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainHomeScreen(modifier = Modifier)
+
+                }
+                NavHost(
+                    navController = navController,
+                    startDestination = Splash
+                ){
+                    composable<Splash> {
+                        SplashScreen(
+                            navController = navController,
+
+                        )
+                    }
+                    composable<Home>{
+                        MainHomeScreen(
+                            navController = navController
+                        )
+                    }
                 }
             }
         }
