@@ -19,7 +19,7 @@ import com.example.movino.movies
 
 
 @Composable
-fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier) {
+fun MainHomeScreen(navController: NavController.Companion, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier

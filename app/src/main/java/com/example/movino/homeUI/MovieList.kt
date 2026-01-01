@@ -59,6 +59,7 @@ fun MovieList(movies: List<MovieInfo>) {
                         Text(
                             text = movie.name,
                             style = MaterialTheme.typography.titleSmall,
+                            color= MaterialTheme.colorScheme.onBackground
                         )
                         Spacer(modifier = Modifier.height(10.dp))
 

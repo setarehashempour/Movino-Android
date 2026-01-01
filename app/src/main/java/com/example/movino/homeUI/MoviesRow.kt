@@ -29,7 +29,7 @@ fun TrendingMoviesRow() {
                 Text(
                     text = "Movino",
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(horizontal = 10.dp, vertical = 10.dp)
