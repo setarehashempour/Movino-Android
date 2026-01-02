@@ -1,0 +1,20 @@
+Index: app/src/main/java/com/example/movino/MainActivity.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.movino\r\n\r\nimport android.os.Bundle\r\nimport androidx.activity.ComponentActivity\r\nimport androidx.activity.compose.setContent\r\nimport androidx.activity.enableEdgeToEdge\r\nimport androidx.compose.foundation.layout.fillMaxSize\r\nimport androidx.compose.material3.Scaffold\r\nimport androidx.compose.ui.Modifier\r\nimport androidx.navigation.compose.NavHost\r\nimport androidx.navigation.compose.composable\r\nimport androidx.navigation.compose.rememberNavController\r\nimport com.example.movino.homeUI.MainHomeScreen\r\nimport com.example.movino.splash.Home\r\nimport com.example.movino.splash.Splash\r\nimport com.example.movino.splash.SplashScreen\r\nimport com.example.movino.ui.theme.MovinoTheme\r\n\r\nclass MainActivity : ComponentActivity() {\r\n    override fun onCreate(savedInstanceState: Bundle?) {\r\n        super.onCreate(savedInstanceState)\r\n        enableEdgeToEdge()\r\n        setContent {\r\n            val navController = rememberNavController()\r\n\r\n            MovinoTheme {\r\n                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->\r\n\r\n                }\r\n                NavHost(\r\n                    navController = navController,\r\n                    startDestination = Splash\r\n                ){\r\n                    composable<Splash> {\r\n                        SplashScreen(\r\n                            navController = navController,\r\n\r\n                        )\r\n                    }\r\n                    composable<Home>{\r\n                        MainHomeScreen(\r\n                            navController = navController\r\n                        )\r\n                    }\r\n                }\r\n            }\r\n        }\r\n    }\r\n}\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/example/movino/MainActivity.kt b/app/src/main/java/com/example/movino/MainActivity.kt
+--- a/app/src/main/java/com/example/movino/MainActivity.kt	(revision 7777fc53df08281b9e683c390bf6a4d9d5c3d505)
++++ b/app/src/main/java/com/example/movino/MainActivity.kt	(date 1767247514652)
+@@ -10,7 +10,9 @@
+ import androidx.navigation.compose.NavHost
+ import androidx.navigation.compose.composable
+ import androidx.navigation.compose.rememberNavController
++import com.example.movino.homeUI.Home
+ import com.example.movino.homeUI.MainHomeScreen
++import com.example.movino.homeUI.Splash
+ import com.example.movino.splash.Home
+ import com.example.movino.splash.Splash
+ import com.example.movino.splash.SplashScreen
