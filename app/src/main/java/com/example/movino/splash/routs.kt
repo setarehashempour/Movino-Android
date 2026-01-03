@@ -9,3 +9,6 @@ data object Splash : RoutsApp
 
 @Serializable
 data object Home : RoutsApp
+
+@Serializable
+data object Detail : RoutsApp

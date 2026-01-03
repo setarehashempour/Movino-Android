@@ -26,6 +26,7 @@ fun HomeHeader(modifier: Modifier = Modifier) {
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(24.dp)
+
         )
         Text(
             text = stringResource(R.string.home_hello),

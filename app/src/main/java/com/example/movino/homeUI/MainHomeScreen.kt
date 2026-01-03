@@ -43,6 +43,6 @@ fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier) 
         )
         Spacer(modifier = Modifier.height(10.dp))
         TrendingMoviesRow()
-        MovieList(movies)
+        MovieList(movies, navController = navController)
     }
 }

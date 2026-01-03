@@ -2,6 +2,7 @@ package com.example.movino.homeUI
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,11 +25,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.movino.MovieInfo
 import com.example.movino.R
+import com.example.movino.splash.Detail
 
 @Composable
-fun MovieList(movies: List<MovieInfo>) {
+fun MovieList(movies: List<MovieInfo>,navController: NavController) {
     LazyColumn {
         items(movies) { movie ->
             Box(
@@ -39,6 +42,9 @@ fun MovieList(movies: List<MovieInfo>) {
                         color = MaterialTheme.colorScheme.surface,
                         shape = MaterialTheme.shapes.medium
                     )
+                    .clickable{
+                        navController.navigate(Detail)
+                    }
             ) {
                 Row {
                     Image(
@@ -51,7 +57,8 @@ fun MovieList(movies: List<MovieInfo>) {
                                     topStart = 16.dp,
                                     bottomStart = 16.dp
                                 )
-                            ),
+                            )
+                            ,
                         contentScale = ContentScale.Crop
                     )
 

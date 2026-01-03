@@ -12,16 +12,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.movino.R
 
 @Composable
-fun DetailHeader(modifier: Modifier = Modifier) {
+fun DetailHeader(modifier: Modifier = Modifier ,navController: NavController) {
     Row() {
         Icon(
             painter = painterResource(R.drawable.back_detail),
             contentDescription = null,
             modifier= Modifier.size(width = 13.dp, height = 22.dp)
-                .clickable{}
+                .clickable{
+                    navController.popBackStack()
+                }
         )
         Text(
             text = stringResource(R.string.home_hello),
