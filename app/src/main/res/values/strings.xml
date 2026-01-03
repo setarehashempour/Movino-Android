@@ -3,4 +3,7 @@
     <string name="home_hello">Home</string>
     <string name="genre_home">Genres</string>
     <string name="movie_home">Movies</string>
+    <string name="director">Director</string>
+    <string name="writer">Writers</string>
+    <string name="Actors">Actors</string>
 </resources>
