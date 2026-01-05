@@ -3,7 +3,7 @@ package com.example.movino.ui.theme
 import androidx.compose.ui.graphics.Color
 
 //Light Colors  :
-
+val SplashPrimary = Color(0xFFD13D3D)
 val LightPrimary = Color(0xFFD13D3D)
 val LightPrimaryContainer = Color(0xFFFFDAD6)
 val LightSecondary = Color(0xFFFFB44F)
