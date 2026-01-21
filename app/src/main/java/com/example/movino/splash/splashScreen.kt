@@ -14,6 +14,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.movino.R
+import com.example.movino.ui.theme.MovinoIcon
 import com.example.movino.ui.theme.SplashPrimary
 import kotlinx.coroutines.delay
 
@@ -34,7 +35,8 @@ fun SplashScreen(navController: NavController, modifier: Modifier = Modifier) {
             painter = painterResource(R.drawable.splash),
             contentDescription = null,
             modifier = modifier
-                .size(80.dp,95.dp)
+                .size(80.dp,95.dp),
+            tint = MovinoIcon
             
         )
     }

@@ -1,4 +1,4 @@
-package com.example.movino.homeUI
+package com.example.movino.Home.home.UI
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
