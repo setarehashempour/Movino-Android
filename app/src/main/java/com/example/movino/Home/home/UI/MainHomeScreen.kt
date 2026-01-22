@@ -1,4 +1,4 @@
-package com.example.movino.Home.Home.UI
+package com.example.movino.Home.home.UI
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,8 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.example.movino.Home.Home.Data.ApiState
-import com.example.movino.Home.Home.Data.MovieHolder
+import com.example.movino.Home.home.Data.data.MovieList.ApiState
+import com.example.movino.Home.home.Data.data.MovieList.MovieHolder
 import com.example.movino.R
 import com.example.movino.listGen
 

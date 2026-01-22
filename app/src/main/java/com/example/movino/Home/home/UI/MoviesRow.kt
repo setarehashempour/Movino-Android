@@ -1,4 +1,4 @@
-package com.example.movino.Home.Home.UI
+package com.example.movino.Home.home.UI
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.movino.Home.Home.Data.Movies
+import com.example.movino.Home.home.Data.data.MovieList.Movies
 @Composable
 fun TrendingMoviesRow(movies: List<Movies>) {
     LazyRow {
