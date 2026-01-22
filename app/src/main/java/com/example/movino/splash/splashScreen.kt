@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -15,6 +14,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.movino.R
+import com.example.movino.ui.theme.MovinoIcon
+import com.example.movino.ui.theme.SplashPrimary
 import kotlinx.coroutines.delay
 
 @Composable
@@ -28,13 +29,14 @@ fun SplashScreen(navController: NavController, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .background(color = MaterialTheme.colorScheme.primary)
+            .background(color = SplashPrimary)
     ) {
         Icon(
             painter = painterResource(R.drawable.splash),
             contentDescription = null,
             modifier = modifier
-                .size(80.dp,95.dp)
+                .size(80.dp,95.dp),
+            tint = MovinoIcon
             
         )
     }
