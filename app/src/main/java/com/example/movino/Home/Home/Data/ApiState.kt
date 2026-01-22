@@ -1,4 +1,4 @@
-package com.example.movino.homeData
+package com.example.movino.Home.Home.Data
 
 sealed class ApiState <out T>{
     data object Loading : ApiState<Nothing>()

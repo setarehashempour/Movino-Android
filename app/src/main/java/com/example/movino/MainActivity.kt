@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.movino.Home.Home.UI.MainHomeScreen
 import com.example.movino.detail.MainDetailScreen
-import com.example.movino.homeUI.MainHomeScreen
 import com.example.movino.splash.Detail
 import com.example.movino.splash.Home
 import com.example.movino.splash.Splash

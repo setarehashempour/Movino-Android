@@ -1,6 +1,5 @@
-package com.example.movino.homeUI
+package com.example.movino.Home.Home.UI
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -26,14 +25,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.movino.MovieInfo
+import coil.compose.AsyncImage
+import com.example.movino.Home.Home.Data.Movies
 import com.example.movino.R
 import com.example.movino.splash.Detail
 
 @Composable
-fun MovieList(movies: List<MovieInfo>,navController: NavController) {
+fun MovieList(movies : List<Movies>, navController: NavController) {
     LazyColumn {
-        items(movies) { movie ->
+        items(movies, key = { it.id }) { movie ->
             Box(
                 modifier = Modifier
                     .height(160.dp)
@@ -47,10 +47,11 @@ fun MovieList(movies: List<MovieInfo>,navController: NavController) {
                     }
             ) {
                 Row {
-                    Image(
-                        painter = painterResource(movie.imageRes),
+                    AsyncImage(
+                        model = movie.poster,
                         contentDescription = null,
-                        modifier = Modifier
+
+                    modifier = Modifier
                             .size(107.dp, 160.dp)
                             .clip(
                                 RoundedCornerShape(
@@ -61,10 +62,9 @@ fun MovieList(movies: List<MovieInfo>,navController: NavController) {
                             ,
                         contentScale = ContentScale.Crop
                     )
-
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text(
-                            text = movie.name,
+                            text = movie.title,
                             style = MaterialTheme.typography.titleSmall,
                             color= MaterialTheme.colorScheme.onBackground
                         )
@@ -94,7 +94,7 @@ fun MovieList(movies: List<MovieInfo>,navController: NavController) {
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "${movie.yearRes}",
+                                text = "${movie.year}",
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -109,7 +109,7 @@ fun MovieList(movies: List<MovieInfo>,navController: NavController) {
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = movie.genre.joinToString(", "),
+                                text = movie.genres.joinToString(", "),
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -125,7 +125,7 @@ fun MovieList(movies: List<MovieInfo>,navController: NavController) {
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "IMDb : ${movie.imdb}",
+                                text = "IMDb : ${movie.imdb_rating}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondary
                             )

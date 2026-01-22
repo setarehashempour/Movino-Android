@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("org.jetbrains.kotlin.plugin.serialization")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -56,10 +56,9 @@ dependencies {
 
     implementation("androidx.navigation:navigation-compose:2.9.6")
 
-    // Coil (فقط یکی، دو تا نذار)
+
     implementation("io.coil-kt:coil-compose:2.5.0")
-    // اگر libs.coil.compose همون coil-compose هست، این خط رو حذف کن:
-    // implementation(libs.coil.compose)
+
 
     // Tests
     testImplementation(libs.junit)
@@ -70,4 +69,9 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
 }
