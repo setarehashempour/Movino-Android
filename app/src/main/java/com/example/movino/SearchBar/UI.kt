@@ -28,12 +28,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.movino.Home.Data.MovieList.initClient
 import com.example.movino.R
 import com.example.movino.splash.Home
 
 @Composable
-fun SearchScreen(modifier: Modifier = Modifier,navController: NavController) {
+fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
+) {
     var input by remember { mutableStateOf("") }
+    val viewModel= SearchViewModel()
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier
@@ -62,10 +65,12 @@ fun SearchScreen(modifier: Modifier = Modifier,navController: NavController) {
             modifier = Modifier.weight(1f),
         )
     }
+
         Spacer(modifier = Modifier.height(20.dp))
         TextField(
             value = input,
-            onValueChange = {input=it},
+            onValueChange = {input=it
+                    viewModel.searchQuery(input)      },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.Search)) },
             colors = TextFieldDefaults.colors(
