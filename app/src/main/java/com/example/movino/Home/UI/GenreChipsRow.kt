@@ -14,18 +14,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.movino.Home.Data.MovieList.Movies
-import com.example.movino.listGen
+import com.example.movino.Home.Data.GenreList.Genres
+
+
 
 @Composable
-fun GenreChipsRow(genres: List<String>,movies : List<Movies>) {
+fun GenreChipsRow(genres : List<Genres>, onSelected: (Int) -> Unit) {
     LazyRow {
-        items(listGen) {
+        items(genres) {
             var selected by remember { mutableStateOf(false) }
             FilterChip(
                 selected = selected,
-                onClick = { selected = !selected },
-                label = { Text(it) },
+                onClick = { selected = !selected
+                    onSelected(it.id)
+                },
+                label = ({ Text(it.name) }),
                 colors = FilterChipDefaults.filterChipColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     labelColor = MaterialTheme.colorScheme.onPrimaryContainer,
