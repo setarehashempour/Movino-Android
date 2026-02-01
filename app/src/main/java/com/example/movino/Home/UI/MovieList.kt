@@ -44,7 +44,7 @@ fun MovieList(movies : List<Movies>, navController: NavController) {
                         shape = MaterialTheme.shapes.medium
                     )
                     .clickable{
-                        navController.navigate(Detail)
+                        navController.navigate(Detail(movie.id))
                     }
             ) {
                 Row {

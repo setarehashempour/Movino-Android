@@ -3,6 +3,7 @@ package com.example.movino.api
 import com.example.movino.Home.Data.GenreList.Genres
 import com.example.movino.Home.Data.MovieList.MovieResponse
 import com.example.movino.Home.Data.MovieList.Movies
+import com.example.movino.detail.data.Details
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -21,6 +22,13 @@ class GenreApi(private val client: HttpClient){
     suspend fun getGenre(): List<Genres>{
         val response = client.get("/api/v1/genres")
         return bodyOrThrow<List<Genres>>(response)
+    }
+}
+
+class DetailApi(private val client : HttpClient){
+    suspend fun getDetail(id : Int): Details {
+        val response  = client.get("/api/v1/movies/$id")
+        return bodyOrThrow(response)
     }
 }
 

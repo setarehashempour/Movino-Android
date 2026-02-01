@@ -11,7 +11,7 @@ data object Splash : RoutsApp
 data object Home : RoutsApp
 
 @Serializable
-data object Detail : RoutsApp
+data class Detail ( val id : Int): RoutsApp
 
 @Serializable
 data object Search : RoutsApp
