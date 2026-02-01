@@ -8,25 +8,33 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.movino.Home.Data.GenreList.Genres
 
 
-
 @Composable
-fun GenreChipsRow(genres : List<Genres>, onSelected: (Int) -> Unit) {
+fun GenreChipsRow(
+    genres: List<Genres>,
+    selectedGenreName: String? = null,
+    onSelected: (String?) -> Unit
+) {
+    val allGenres = listOf(Genres(id = 0, name = "َAll")) + genres
     LazyRow {
-        items(genres) {
-            var selected by remember { mutableStateOf(false) }
+        items(allGenres) {
+            val selected = when {
+                it.id == 0 && selectedGenreName == null -> true
+                it.name == selectedGenreName -> true
+                else -> false
+            }
             FilterChip(
                 selected = selected,
-                onClick = { selected = !selected
-                    onSelected(it.id)
+                onClick = {
+                    if (it.id == 0) {
+                        onSelected(null)
+                    } else {
+                        onSelected(it.name)
+                    }
                 },
                 label = ({ Text(it.name) }),
                 colors = FilterChipDefaults.filterChipColors(

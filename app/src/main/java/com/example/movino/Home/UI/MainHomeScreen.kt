@@ -12,33 +12,87 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.Home.Data.MovieViewModel
 import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.R
-import com.example.movino.listGen
+import kotlinx.coroutines.delay
 
 
 @Composable
-fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier,moviesViewModel : MovieViewModel = viewModel()) {
+fun MainHomeScreen(
+    navController: NavController,
+    modifier: Modifier = Modifier,
+    moviesViewModel: MovieViewModel = viewModel()
+) {
     val movieState by moviesViewModel.state.collectAsStateWithLifecycle()
-
+    val genreState by moviesViewModel.genreState.collectAsStateWithLifecycle()
+    var selectedGenreName by remember { mutableStateOf<String?>(null) }
+    var isLoadingFilter by remember { mutableStateOf(false) }
+    LaunchedEffect(selectedGenreName) {
+        if (selectedGenreName != null) {
+            isLoadingFilter = true
+            delay(300) // تاخیر برای جلوه لودینگ
+            isLoadingFilter = false
+        }
+    }
+    val filteredMovies = when (val state = movieState) {
+        is ApiState.Success -> {
+            if (selectedGenreName == null) {
+                state.data
+            } else {
+                state.data.filter { movie ->
+                    movie.genres.any { genre ->
+                        genre.equals(selectedGenreName, ignoreCase = true)
+                    }
+                }
+            }
+        }
+        else -> emptyList()
+    }
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 20.dp, vertical = 20.dp)
     ) {
-        HomeHeader( navController = navController)
+        HomeHeader(navController = navController)
 
         Spacer(modifier = Modifier.height(20.dp))
+        Text(
+            text = stringResource(R.string.genre_home),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Spacer(modifier = Modifier.height(20.dp))
+        when (val g = genreState) {
+            is ApiState.Loading -> CircularProgressIndicator()
+            is ApiState.Failure -> {
+                Text(
+                    text = g.errorMessage,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            is ApiState.Success -> GenreChipsRow(
+                g.data, selectedGenreName = selectedGenreName,
+                onSelected = { genreId -> selectedGenreName = genreId })
+
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
         when (val s = movieState) {
             is ApiState.Loading -> {
                 Row(
@@ -57,24 +111,26 @@ fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier,m
                 )
             }
 
-            is ApiState.Success<*> -> {
-                Spacer(modifier = Modifier.height(20.dp))
-                Text(
-                    text = stringResource(R.string.genre_home),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-                GenreChipsRow(listGen, s.data as List<Movies>)
-                Spacer(modifier = Modifier.height(20.dp))
+            is ApiState.Success -> {
                 Text(
                     text = stringResource(R.string.movie_home),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                TrendingMoviesRow(movies = s.data as List<Movies>)
+                TrendingMoviesRow(movies = s.data)
                 Spacer(modifier = Modifier.height(20.dp))
-                MovieList(movies = s.data, navController = navController)
+                if (isLoadingFilter) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                } else {
+                    Spacer(modifier = Modifier.height(20.dp))
+                    MovieList(movies = filteredMovies, navController = navController)
+                }
             }
         }
     }

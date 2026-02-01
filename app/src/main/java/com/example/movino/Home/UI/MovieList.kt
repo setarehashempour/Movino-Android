@@ -32,6 +32,7 @@ import com.example.movino.splash.Detail
 
 @Composable
 fun MovieList(movies : List<Movies>, navController: NavController) {
+
     LazyColumn {
         items(movies, key = { it.id }) { movie ->
             Box(
@@ -109,7 +110,7 @@ fun MovieList(movies : List<Movies>, navController: NavController) {
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = movie.genres.joinToString(", "),
+                                text = movie.genres.joinToString(" , "),
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
