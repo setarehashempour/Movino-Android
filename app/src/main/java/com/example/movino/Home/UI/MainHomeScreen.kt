@@ -26,6 +26,8 @@ import androidx.navigation.NavController
 import com.example.movino.Home.Data.MovieViewModel
 import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.R
+import com.example.movino.error.ErrorType
+import com.example.movino.error.SnackbarManager
 import kotlinx.coroutines.delay
 
 
@@ -33,12 +35,35 @@ import kotlinx.coroutines.delay
 fun MainHomeScreen(
     navController: NavController,
     modifier: Modifier = Modifier,
-    moviesViewModel: MovieViewModel = viewModel()
+    snackbarManager: SnackbarManager
 ) {
+    val moviesViewModel: MovieViewModel = viewModel()
     val movieState by moviesViewModel.state.collectAsStateWithLifecycle()
     val genreState by moviesViewModel.genreState.collectAsStateWithLifecycle()
     var selectedGenreName by remember { mutableStateOf<String?>(null) }
     var isLoadingFilter by remember { mutableStateOf(false) }
+
+    LaunchedEffect(movieState) {
+        if (movieState is ApiState.Failure) {
+            snackbarManager.showError(
+                errorType = ErrorType.CustomError(
+                    (movieState as ApiState.Failure).errorMessage
+                ),
+                retryAction = { moviesViewModel.loadMovies() }
+            )
+        }
+    }
+
+    LaunchedEffect(genreState) {
+        if (genreState is ApiState.Failure) {
+            snackbarManager.showError(
+                errorType = ErrorType.CustomError(
+                    (genreState as ApiState.Failure).errorMessage
+                ),
+                retryAction = { moviesViewModel.loadGenres() }
+            )
+        }
+    }
     LaunchedEffect(selectedGenreName) {
         if (selectedGenreName != null) {
             isLoadingFilter = true
@@ -78,11 +103,6 @@ fun MainHomeScreen(
         when (val g = genreState) {
             is ApiState.Loading -> CircularProgressIndicator()
             is ApiState.Failure -> {
-                Text(
-                    text = g.errorMessage,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium
-                )
             }
 
             is ApiState.Success -> GenreChipsRow(
@@ -104,11 +124,6 @@ fun MainHomeScreen(
             }
 
             is ApiState.Failure -> {
-                Text(
-                    text = s.errorMessage,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium
-                )
             }
 
             is ApiState.Success -> {
