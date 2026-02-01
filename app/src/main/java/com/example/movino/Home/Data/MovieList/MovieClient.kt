@@ -1,4 +1,4 @@
-package com.example.movino.Home.home.Data.data.MovieList
+package com.example.movino.Home.Data.MovieList
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp

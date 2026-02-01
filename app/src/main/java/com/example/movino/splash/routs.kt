@@ -12,3 +12,6 @@ data object Home : RoutsApp
 
 @Serializable
 data object Detail : RoutsApp
+
+@Serializable
+data object Search : RoutsApp

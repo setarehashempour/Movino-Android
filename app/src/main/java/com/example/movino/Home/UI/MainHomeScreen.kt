@@ -1,4 +1,4 @@
-package com.example.movino.Home.home.UI
+package com.example.movino.Home.UI
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,22 +13,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.example.movino.Home.home.Data.data.MovieList.ApiState
-import com.example.movino.Home.home.Data.data.MovieList.MovieHolder
+import com.example.movino.Home.Data.MovieList.Movies
+import com.example.movino.Home.Data.MovieViewModel
+import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.R
 import com.example.movino.listGen
 
 
 @Composable
-fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier) {
-    val holder = remember { MovieHolder() }
-    val state by holder.state.collectAsStateWithLifecycle()
+fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier,moviesViewModel : MovieViewModel = viewModel()) {
+    val movieState by moviesViewModel.state.collectAsStateWithLifecycle()
 
     Column(
         verticalArrangement = Arrangement.Top,
@@ -36,10 +36,10 @@ fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier) 
             .fillMaxSize()
             .padding(horizontal = 20.dp, vertical = 20.dp)
     ) {
-        HomeHeader()
+        HomeHeader( navController = navController)
 
         Spacer(modifier = Modifier.height(20.dp))
-        when (val s = state) {
+        when (val s = movieState) {
             is ApiState.Loading -> {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -57,14 +57,14 @@ fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier) 
                 )
             }
 
-            is ApiState.Success -> {
+            is ApiState.Success<*> -> {
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
                     text = stringResource(R.string.genre_home),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
-                GenreChipsRow(listGen, s.data)
+                GenreChipsRow(listGen, s.data as List<Movies>)
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
                     text = stringResource(R.string.movie_home),
@@ -72,7 +72,7 @@ fun MainHomeScreen(navController: NavController, modifier: Modifier = Modifier) 
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                TrendingMoviesRow(movies = s.data)
+                TrendingMoviesRow(movies = s.data as List<Movies>)
                 Spacer(modifier = Modifier.height(20.dp))
                 MovieList(movies = s.data, navController = navController)
             }

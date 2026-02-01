@@ -1,4 +1,4 @@
-package com.example.movino.Home.home.UI
+package com.example.movino.Home.UI
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,7 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
-import com.example.movino.Home.home.Data.data.MovieList.Movies
+import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.R
 import com.example.movino.splash.Detail
 

@@ -1,4 +1,4 @@
-package com.example.movino.Home.home.UI
+package com.example.movino.Home.UI
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

@@ -11,10 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.movino.Home.home.UI.MainHomeScreen
+import com.example.movino.Home.UI.MainHomeScreen
+import com.example.movino.SearchBar.SearchScreen
 import com.example.movino.detail.MainDetailScreen
 import com.example.movino.splash.Detail
 import com.example.movino.splash.Home
+import com.example.movino.splash.Search
 import com.example.movino.splash.Splash
 import com.example.movino.splash.SplashScreen
 import com.example.movino.ui.theme.MovinoTheme
@@ -47,6 +49,11 @@ class MainActivity : ComponentActivity() {
                         }
                         composable < Detail>{
                             MainDetailScreen(
+                                navController = navController,
+                            )
+                        }
+                        composable < Search>{
+                            SearchScreen(
                                 navController = navController,
                             )
                         }

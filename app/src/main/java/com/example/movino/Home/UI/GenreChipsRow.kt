@@ -1,4 +1,4 @@
-package com.example.movino.Home.home.UI
+package com.example.movino.Home.UI
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
@@ -14,7 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.movino.Home.home.Data.data.MovieList.Movies
+import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.listGen
 
 @Composable
