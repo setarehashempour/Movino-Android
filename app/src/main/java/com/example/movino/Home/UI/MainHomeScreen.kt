@@ -42,7 +42,7 @@ fun MainHomeScreen(
     LaunchedEffect(selectedGenreName) {
         if (selectedGenreName != null) {
             isLoadingFilter = true
-            delay(300) // تاخیر برای جلوه لودینگ
+            delay(300)
             isLoadingFilter = false
         }
     }
