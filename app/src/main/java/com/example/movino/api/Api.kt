@@ -34,7 +34,7 @@ class DetailApi(private val client: HttpClient) {
     }
 }
 class SearchApi(private val client: HttpClient) {
-    suspend fun getSearch(query: String):List<Movies> {
+    suspend fun getSearch(query: String): MovieResponse {
         val response = client.get("/api/v1/movies?") {
             parameter("q", query)
         }
@@ -43,9 +43,20 @@ class SearchApi(private val client: HttpClient) {
 }
 
 
+//suspend inline fun <reified T> bodyOrThrow(response: HttpResponse): T {
+//    if (!response.status.isSuccess()) {
+//        throw Exception(response.bodyAsText())
+//    }
+//    return response.body()
+//}
 suspend inline fun <reified T> bodyOrThrow(response: HttpResponse): T {
     if (!response.status.isSuccess()) {
-        throw Exception(response.bodyAsText())
+        val errorText = response.bodyAsText()
+        println("API Error: $errorText")
+        throw Exception(errorText)
     }
+    val responseText = response.bodyAsText()
+    println("API Response: $responseText")
+
     return response.body()
 }

@@ -28,6 +28,9 @@ fun initClient() = HttpClient(OkHttp) {
         json(
             Json {
                 ignoreUnknownKeys = true
+                coerceInputValues=true
+                isLenient=true
+                explicitNulls=false
             }
         )
     }

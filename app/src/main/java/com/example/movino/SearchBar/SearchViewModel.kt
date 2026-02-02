@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.example.movino.Home.Data.GenreList.Genres
+import com.example.movino.Home.Data.MovieList.MovieResponse
 import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.Home.Data.MovieList.initClient
 import com.example.movino.Home.Home.Data.ApiState
@@ -27,15 +28,17 @@ import kotlinx.coroutines.launch
 class SearchViewModel() : ViewModel() {
 
     private val client = initClient()
-    private val _movieState = MutableStateFlow<ApiState<List<Movies>>>(ApiState.Loading)
+    private val _movieState = MutableStateFlow<ApiState<MovieResponse>>(ApiState.Loading)
     val state = _movieState.asStateFlow()
     var job: Job? = null
 
-    // اضافه کردن debounce
+
     private val searchQuery = MutableStateFlow("")
 
     init {
         viewModelScope.launch {
+
+
             searchQuery
                 .debounce(300)
                 .distinctUntilChanged()
@@ -46,6 +49,11 @@ class SearchViewModel() : ViewModel() {
                     loadMovies(query)
                 }
         }
+
+    }
+    fun searchQuery(query: String) {
+        searchQuery.value = query
+
     }
 
     private fun loadMovies(query: String) {
@@ -62,12 +70,10 @@ class SearchViewModel() : ViewModel() {
         }
     }
 
-    public fun searchQuery(query: String) {
-        searchQuery.value = query
-    }
 
 
-    // اضافه کردن retry logic
+
+
     fun retrySearch() {
         job?.cancel()
         if (searchQuery.value.isNotEmpty()) {
@@ -75,13 +81,12 @@ class SearchViewModel() : ViewModel() {
         }
     }
 
-    // پاک کردن جستجو
+
     fun clearSearch() {
         searchQuery.value = ""
         _movieState.value = ApiState.Loading
     }
 
-    // مدیریت lifecycle
     override fun onCleared() {
         super.onCleared()
         job?.cancel()
