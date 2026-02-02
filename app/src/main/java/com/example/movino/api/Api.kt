@@ -7,13 +7,18 @@ import com.example.movino.detail.data.Details
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import io.ktor.client.request.parameter
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 
 class MovieApi(private val client : HttpClient){
-    suspend fun getMovie():List<Movies>{
+    suspend fun getMovie(page: Int, limit: Int = 10):List<Movies>{
         val response = client.get("/api/v1/movies")
+        {
+            parameter("page", page)
+            parameter("limit", limit)
+        }
         return bodyOrThrow<MovieResponse>(response).data
     }
 }

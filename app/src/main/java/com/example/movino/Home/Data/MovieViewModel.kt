@@ -16,6 +16,15 @@ import kotlinx.coroutines.launch
 class MovieViewModel : ViewModel() {
 
     private val client = initClient()
+    private val movieApi = MovieApi(client)
+    private var currentPage = 1
+    private val pageSize = 10
+    private var hasMoreData = true
+
+    private val _isPaginating = MutableStateFlow(false)
+    val isPaginating = _isPaginating.asStateFlow()
+
+    private val allMoviesList = mutableListOf<Movies>()
 
     private val _movieState =
         MutableStateFlow<ApiState<List<Movies>>>(ApiState.Loading)
@@ -30,16 +39,36 @@ class MovieViewModel : ViewModel() {
         loadMovies()
     }
 
-    fun loadMovies() {
+    fun loadNextPage() {
+        if (!hasMoreData || _isPaginating.value) return
+
         viewModelScope.launch {
+            _isPaginating.value = true
             try {
-                val response = MovieApi(client).getMovie()
-                _movieState.value = ApiState.Success(response)
+                val newMovies = movieApi.getMovie(
+                    page = currentPage,
+                    limit = pageSize
+                )
+
+                allMoviesList.addAll(newMovies)
+                _movieState.value = ApiState.Success(allMoviesList.toList())
+
+                currentPage++
+
+                if (newMovies.size < pageSize) {
+                    hasMoreData = false
+                }
+
             } catch (e: Exception) {
                 val errorType = getErrorType(e)
                 _movieState.value = ApiState.Failure(errorType.message)
+            } finally {
+                _isPaginating.value = false
             }
         }
+    }
+    fun loadMovies() {
+        loadNextPage()
     }
 
     fun loadGenres() {

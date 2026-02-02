@@ -16,5 +16,5 @@ data class Movies(
     val country: String,
     val imdb_rating: String,
     val genres : List<String>,
-    val images : List<String>,
+    val images: List<String> = emptyList()
 )

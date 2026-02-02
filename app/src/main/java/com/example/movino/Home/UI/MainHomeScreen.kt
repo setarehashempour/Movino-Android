@@ -42,6 +42,8 @@ fun MainHomeScreen(
     val genreState by moviesViewModel.genreState.collectAsStateWithLifecycle()
     var selectedGenreName by remember { mutableStateOf<String?>(null) }
     var isLoadingFilter by remember { mutableStateOf(false) }
+    val isPaginating by moviesViewModel.isPaginating.collectAsStateWithLifecycle()
+
 
     LaunchedEffect(movieState) {
         if (movieState is ApiState.Failure) {
@@ -144,7 +146,13 @@ fun MainHomeScreen(
                     }
                 } else {
                     Spacer(modifier = Modifier.height(20.dp))
-                    MovieList(movies = filteredMovies, navController = navController)
+                    MovieList(
+                        movies = filteredMovies,
+                        navController = navController,
+                        onLoadMore = { moviesViewModel.loadNextPage() },
+                        isPaginating = isPaginating
+                    )
+
                 }
             }
         }
