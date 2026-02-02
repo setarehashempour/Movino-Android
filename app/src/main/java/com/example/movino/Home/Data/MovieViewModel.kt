@@ -8,16 +8,21 @@ import com.example.movino.Home.Data.MovieList.initClient
 import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.api.GenreApi
 import com.example.movino.api.MovieApi
+import com.example.movino.error.getErrorType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class MovieViewModel : ViewModel() {
+
     private val client = initClient()
-    private val _movieState = MutableStateFlow<ApiState<List<Movies>>>(ApiState.Loading)
+
+    private val _movieState =
+        MutableStateFlow<ApiState<List<Movies>>>(ApiState.Loading)
     val state = _movieState.asStateFlow()
 
-    private val _genreState = MutableStateFlow<ApiState<List<Genres>>>(ApiState.Loading)
+    private val _genreState =
+        MutableStateFlow<ApiState<List<Genres>>>(ApiState.Loading)
     val genreState = _genreState.asStateFlow()
 
     init {
@@ -25,26 +30,26 @@ class MovieViewModel : ViewModel() {
         loadMovies()
     }
 
-    private fun loadMovies() {
+    fun loadMovies() {
         viewModelScope.launch {
             try {
                 val response = MovieApi(client).getMovie()
                 _movieState.value = ApiState.Success(response)
             } catch (e: Exception) {
-                _movieState.value =
-                    ApiState.Failure(e.message ?: "Unknown Error!")
+                val errorType = getErrorType(e)
+                _movieState.value = ApiState.Failure(errorType.message)
             }
         }
     }
 
-    private fun loadGenres() {
+    fun loadGenres() {
         viewModelScope.launch {
             try {
                 val response = GenreApi(client).getGenre()
                 _genreState.value = ApiState.Success(response)
             } catch (e: Exception) {
-                _genreState.value =
-                    ApiState.Failure(e.message ?: "Unknown Error!")
+                val errorType = getErrorType(e)
+                _genreState.value = ApiState.Failure(errorType.message)
             }
         }
     }
