@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,16 +37,29 @@ import com.example.movino.Home.Data.MovieViewModel
 import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.Home.UI.MovieList
 import com.example.movino.R
+import com.example.movino.error.ErrorType
+import com.example.movino.error.SnackbarManager
 import com.example.movino.splash.Home
 
 @Composable
 fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
                  ,viewModel: SearchViewModel=viewModel()
+            ,snackbarManager: SnackbarManager
 ) {
     var input by remember { mutableStateOf("") }
     val state=viewModel.state.collectAsState().value
     val moviesViewModel: MovieViewModel = viewModel()
     val isPaginating by moviesViewModel.isPaginating.collectAsStateWithLifecycle()
+    LaunchedEffect(state) {
+        if (state is ApiState.Failure) {
+            snackbarManager.showError(
+                errorType = ErrorType.CustomError(
+                    (state as ApiState.Failure).errorMessage
+                ),
+                retryAction = { moviesViewModel.loadMovies() }
+            )
+        }
+    }
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier

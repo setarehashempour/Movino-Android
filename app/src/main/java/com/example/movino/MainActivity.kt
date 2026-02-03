@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
                         composable < Search>{
                             SearchScreen(
                                 navController = navController,
+                                snackbarManager = snackbarManager
                             )
                         }
                     }

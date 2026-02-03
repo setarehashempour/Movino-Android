@@ -104,7 +104,7 @@ fun MovieList(movies : List<Movies>, navController: NavController,onLoadMore: ()
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "${movie.year}",
+                                text = movie.year,
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
