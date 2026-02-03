@@ -29,8 +29,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.movino.Home.Data.MovieViewModel
 import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.Home.UI.MovieList
 import com.example.movino.R
@@ -42,7 +44,8 @@ fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
 ) {
     var input by remember { mutableStateOf("") }
     val state=viewModel.state.collectAsState().value
-
+    val moviesViewModel: MovieViewModel = viewModel()
+    val isPaginating by moviesViewModel.isPaginating.collectAsStateWithLifecycle()
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier
@@ -101,7 +104,8 @@ fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
             is ApiState.Success -> {
                 MovieList(
                     state.data.data, navController
-                )
+                , onLoadMore = { moviesViewModel.loadNextPage() },
+                    isPaginating = isPaginating)
             }
             is ApiState.Loading -> {
                 CircularProgressIndicator()
