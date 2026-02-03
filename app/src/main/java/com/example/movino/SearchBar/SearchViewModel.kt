@@ -25,6 +25,7 @@ class SearchViewModel() : ViewModel() {
     var job: Job? = null
 
 
+
     private val searchQuery = MutableStateFlow("")
 
     init {
