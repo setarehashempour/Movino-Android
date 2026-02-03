@@ -10,12 +10,12 @@ data class MovieResponse(
 @Serializable
 data class Movies(
     val id : Int,
-    val title : String,
-    val poster : String,
-    val year: Int,
-    val country: String,
-    val imdb_rating: String,
-    val genres : List<String>,
+    val title : String="",
+    val poster : String="",
+    val year: String="",
+    val country: String="",
+    val imdb_rating: String="",
+    val genres : List<String> =emptyList(),
     val images: List<String> = emptyList()
 
 )
