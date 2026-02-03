@@ -46,6 +46,8 @@ fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
     val state=viewModel.state.collectAsState().value
     val moviesViewModel: MovieViewModel = viewModel()
     val isPaginating by moviesViewModel.isPaginating.collectAsStateWithLifecycle()
+
+
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier
@@ -103,9 +105,9 @@ fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
         when(state){
             is ApiState.Success -> {
                 MovieList(
-                    state.data.data, navController
-                , onLoadMore = { moviesViewModel.loadNextPage() },
-                    isPaginating = isPaginating)
+                    state.data.data, navController,onLoadMore = { moviesViewModel.loadNextPage() },
+                    isPaginating = isPaginating
+                )
             }
             is ApiState.Loading -> {
                 CircularProgressIndicator()
