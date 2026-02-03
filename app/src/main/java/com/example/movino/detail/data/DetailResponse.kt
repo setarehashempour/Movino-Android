@@ -25,4 +25,5 @@ data class Details(
     val genres : List<String>,
     val images: List<String> = emptyList()
 
+
 )
