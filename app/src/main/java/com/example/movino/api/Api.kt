@@ -12,9 +12,18 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 
+<<<<<<< HEAD
 class MovieApi(private val client: HttpClient) {
     suspend fun getMovie(): List<Movies> {
+=======
+class MovieApi(private val client : HttpClient){
+    suspend fun getMovie(page: Int, limit: Int = 10):List<Movies>{
+>>>>>>> origin/develop
         val response = client.get("/api/v1/movies")
+        {
+            parameter("page", page)
+            parameter("limit", limit)
+        }
         return bodyOrThrow<MovieResponse>(response).data
     }
 }
