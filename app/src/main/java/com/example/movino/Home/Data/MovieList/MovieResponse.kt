@@ -7,6 +7,7 @@ data class MovieResponse(
     val data : List<Movies>
 )
 
+
 @Serializable
 data class Movies(
     val id : Int,
