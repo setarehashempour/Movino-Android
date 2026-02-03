@@ -26,6 +26,7 @@ fun initClient() = HttpClient(OkHttp) {
 
     install(ContentNegotiation) {
         json(
+
             Json {
                 ignoreUnknownKeys = true
                 coerceInputValues=true

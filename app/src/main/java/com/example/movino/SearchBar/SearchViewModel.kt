@@ -1,21 +1,13 @@
 package com.example.movino.SearchBar
 
-import androidx.compose.runtime.collectAsState
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
-import com.example.movino.Home.Data.GenreList.Genres
 import com.example.movino.Home.Data.MovieList.MovieResponse
-import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.Home.Data.MovieList.initClient
 import com.example.movino.Home.Home.Data.ApiState
-import com.example.movino.api.GenreApi
-import com.example.movino.api.MovieApi
 import com.example.movino.api.SearchApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
@@ -49,6 +41,7 @@ class SearchViewModel() : ViewModel() {
                     loadMovies(query)
                 }
         }
+
 
     }
     fun searchQuery(query: String) {

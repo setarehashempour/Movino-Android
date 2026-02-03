@@ -8,7 +8,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
-import io.ktor.client.request.request
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
@@ -43,20 +42,9 @@ class SearchApi(private val client: HttpClient) {
 }
 
 
-//suspend inline fun <reified T> bodyOrThrow(response: HttpResponse): T {
-//    if (!response.status.isSuccess()) {
-//        throw Exception(response.bodyAsText())
-//    }
-//    return response.body()
-//}
 suspend inline fun <reified T> bodyOrThrow(response: HttpResponse): T {
     if (!response.status.isSuccess()) {
-        val errorText = response.bodyAsText()
-        println("API Error: $errorText")
-        throw Exception(errorText)
+        throw Exception(response.bodyAsText())
     }
-    val responseText = response.bodyAsText()
-    println("API Response: $responseText")
-
     return response.body()
 }

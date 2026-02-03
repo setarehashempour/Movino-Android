@@ -31,7 +31,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.example.movino.Home.Data.MovieList.initClient
 import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.Home.UI.MovieList
 import com.example.movino.R
@@ -86,6 +85,7 @@ fun SearchScreen(modifier: Modifier = Modifier,navController: NavController
                 unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                 disabledContainerColor = MaterialTheme.colorScheme.surface,
             ),
+
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
             leadingIcon = {
