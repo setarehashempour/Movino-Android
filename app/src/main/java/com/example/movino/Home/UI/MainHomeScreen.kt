@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -85,6 +86,7 @@ fun MainHomeScreen(
                 }
             }
         }
+
         else -> emptyList()
     }
     Column(
@@ -103,9 +105,8 @@ fun MainHomeScreen(
         )
         Spacer(modifier = Modifier.height(20.dp))
         when (val g = genreState) {
-            is ApiState.Loading -> CircularProgressIndicator()
-            is ApiState.Failure -> {
-            }
+            is ApiState.Loading -> {}
+            is ApiState.Failure -> {}
 
             is ApiState.Success -> GenreChipsRow(
                 g.data, selectedGenreName = selectedGenreName,
@@ -118,9 +119,12 @@ fun MainHomeScreen(
         when (val s = movieState) {
             is ApiState.Loading -> {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
-                ) {
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(top = 300.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+
+                    ) {
                     CircularProgressIndicator()
                 }
             }

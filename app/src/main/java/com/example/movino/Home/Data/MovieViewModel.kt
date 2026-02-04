@@ -81,5 +81,6 @@ class MovieViewModel : ViewModel() {
                 _genreState.value = ApiState.Failure(errorType.message)
             }
         }
+
     }
 }
