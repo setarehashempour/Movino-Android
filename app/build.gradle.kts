@@ -58,9 +58,9 @@ dependencies {
 
 
     implementation("io.coil-kt:coil-compose:2.5.0")
-    implementation(libs.androidx.lifecycle.viewmodel.savedstate)
 
 
+    implementation(libs.ktor.serialization.kotlinx.json)
     // Tests
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
