@@ -13,7 +13,6 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 
 
-
 class MovieApi(private val client : HttpClient){
     suspend fun getMovie(page: Int, limit: Int = 10):List<Movies>{
 
@@ -40,9 +39,11 @@ class DetailApi(private val client: HttpClient) {
     }
 }
 class SearchApi(private val client: HttpClient) {
-    suspend fun getSearch(query: String): MovieResponse {
+    suspend fun getSearch(query: String,page: Int=1, limit: Int = 20): MovieResponse {
         val response = client.get("/api/v1/movies?") {
             parameter("q", query)
+            parameter("page", page)
+            parameter("limit", limit)
         }
         return bodyOrThrow(response)
     }
