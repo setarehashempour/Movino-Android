@@ -50,29 +50,7 @@ fun SearchScreen(
     var input by remember { mutableStateOf("") }
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val isPaginating by viewModel.isPaginating.collectAsStateWithLifecycle()
-//    val isLoading by viewModel.isLoading.collectAsState()
-//val listState= rememberLazyListState()
 
-//    LaunchedEffect(input) {
-//        viewModel.searchQuery(input)
-//    }
-//    LaunchedEffect(listState) {
-//        snapshotFlow { listState.layoutInfo }.
-//            collect {
-//                layoutInfo ->
-//                val lastVisibleItem=layoutInfo.visibleItemsInfo.lastOrNull()
-//                if (lastVisibleItem!=null){
-//                    val lastIndex=lastVisibleItem.index
-//                    val totalItems=layoutInfo.totalItemsCount
-//
-//                    if(lastIndex>=totalItems-5&&!isLoading){
-//                        viewModel.loadMore()
-//                    }
-//                }
-//
-//            }
-//        viewModel.searchQuery(input)
-//    }
 
 
 

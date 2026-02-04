@@ -101,10 +101,13 @@ class SearchViewModel() : ViewModel() {
                     limit = pageSize
                 )
                 val newMovies = response.data
+                val filterMovies=newMovies.filter { movie->
+                    movie.hasCompleteInfo()
+                }
                 if (!isLoadMore) {
                     allMoviesList.clear()
                 }
-                allMoviesList.addAll(newMovies)
+                allMoviesList.addAll(filterMovies)
 
                 _movieState.value = ApiState.Success(allMoviesList.toList())
                 hasMoreData = newMovies.size >= pageSize
