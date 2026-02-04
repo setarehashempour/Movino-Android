@@ -47,34 +47,34 @@ class SearchViewModel() : ViewModel() {
                 .debounce(300)
                 .distinctUntilChanged()
                 .collect { query ->
-                    when {
-                        query.isEmpty() -> {
-
-                            _movieState.value = ApiState.Success(emptyList())
-                            allMoviesList.clear()
-                            currentPage = 1
-                            hasMoreData = true
-                        }
-
-                        query.length < 3 -> {
-
-                            _movieState.value = ApiState.Success(emptyList())
-                            allMoviesList.clear()
-                        }
-
-                        else -> {
-                            allMoviesList.clear()
-                            currentPage = 1
-                            hasMoreData = true
-                            searchQuery.value = query
-                            loadMovies(query)
-                        }
-
-                    }
+                    handleSearchQuery(query)
                 }
 
         }
     }
+    private fun handleSearchQuery(query: String) {
+            when {
+                query.isEmpty() -> {
+                    _movieState.value = ApiState.Success(emptyList())
+                    allMoviesList.clear()
+                    currentPage = 1
+                    hasMoreData = true
+                }
+
+                query.length < 3 -> {
+                    _movieState.value = ApiState.Success(emptyList())
+                    allMoviesList.clear()
+                }
+
+                else -> {
+                    allMoviesList.clear()
+                    currentPage = 1
+                    hasMoreData = true
+                    loadMovies(query)
+                }
+            }
+        }
+
 
 
     fun searchQuery(query: String) {
@@ -85,10 +85,15 @@ class SearchViewModel() : ViewModel() {
     private fun loadMovies(query: String, isLoadMore: Boolean = false) {
         if (!isLoadMore) {
             job?.cancel()
+        } else {
+            _isPaginating.value = true
         }
 
         job = viewModelScope.launch {
 
+            if (!isLoadMore) {
+                _movieState.value = ApiState.Loading
+            }
             try {
                 val response = searchApi.getSearch(
                     query = query,
@@ -97,15 +102,16 @@ class SearchViewModel() : ViewModel() {
                 )
                 val newMovies = response.data
                 if (!isLoadMore) {
-                    // اگر جستجوی جدیده، لیست رو جایگزین کن
                     allMoviesList.clear()
-                    allMoviesList.addAll(newMovies)
-                } else {
-                    // اگر load more هست، به لیست اضافه کن
-                    allMoviesList.addAll(newMovies)
                 }
+                allMoviesList.addAll(newMovies)
+
                 _movieState.value = ApiState.Success(allMoviesList.toList())
                 hasMoreData = newMovies.size >= pageSize
+                if (isLoadMore) {
+                    currentPage++
+                    _isPaginating.value = false
+                }
             } catch (e: Exception) {
                 val errorType = getErrorType(e)
                 _movieState.value = ApiState.Failure(errorType.message)
@@ -116,14 +122,10 @@ class SearchViewModel() : ViewModel() {
         }
     }
 
-        fun loadNextPage() {
-            if (!hasMoreData || _isPaginating.value) return
-
-            _isPaginating.value = true
-            currentPage++
-            loadMovies(searchQuery.value, isLoadMore = true)
-            _isPaginating.value = false
-        }
+    fun loadNextPage() {
+        if (!hasMoreData || _isPaginating.value) return
+        loadMovies(searchQuery.value, isLoadMore = true)
+    }
 
 
         //    fun retrySearch() {

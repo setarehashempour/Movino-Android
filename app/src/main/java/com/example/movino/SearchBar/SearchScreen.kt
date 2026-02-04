@@ -151,18 +151,18 @@ fun SearchScreen(
                 if (input.isEmpty()) {
 
 
-                    // اگر تکست فیلد خالی است، چیزی نمایش نده
+
                     Box(modifier = Modifier.fillMaxSize()) {
                         Text("List is empty :)")
-                        // خالی - یا می‌توانید پیام خوش‌آمد بگذارید
+
                     }
                 } else if (currentState.data.isEmpty() && input.length >= 3) {
-                    // جستجو شد اما نتیجه‌ای نبو
+
 //                    EmptyResultsMessage()
                     Text("not found :)")
 
                 } else if (currentState.data.isNotEmpty()) {
-                    // نمایش نتایج
+
 
                     MovieList(
                         currentState.data,
