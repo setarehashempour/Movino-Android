@@ -1,5 +1,7 @@
 package com.example.movino.SearchBar
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,12 +13,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,8 +53,8 @@ fun SearchScreen(
     var input by remember { mutableStateOf("") }
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val isPaginating by viewModel.isPaginating.collectAsStateWithLifecycle()
-
-
+    val colors = MaterialTheme.colorScheme
+var isLoading: Boolean=false
 
 
     LaunchedEffect(state) {
@@ -68,7 +71,9 @@ fun SearchScreen(
         verticalArrangement = Arrangement.Top,
         modifier = modifier
             .fillMaxSize()
+            .background(colors.background)
             .padding(horizontal = 20.dp, vertical = 40.dp)
+        , horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -89,18 +94,26 @@ fun SearchScreen(
                 text = stringResource(R.string.Search),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = colors.onBackground,
                 modifier = Modifier.weight(1f),
             )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
-        TextField(
+        OutlinedTextField(
             value = input,
             onValueChange = { newValue->input = newValue
                             viewModel.searchQuery((newValue))},
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.Search)) },
+            trailingIcon = {
+                if(isLoading){
+                    CircularProgressIndicator(
+                        modifier= Modifier.size(18.dp)
+                        , strokeWidth = 2.dp
+                    )
+                }
+            },
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -108,7 +121,7 @@ fun SearchScreen(
             ),
 
             singleLine = true,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             leadingIcon = {
                 Icon(
                     painter = painterResource(id = R.drawable.leading_home),
@@ -117,21 +130,26 @@ fun SearchScreen(
                     modifier = Modifier.size(24.dp)
                 )
             }
+
+
         )
 
 
         when (val currentState = state) {
             is ApiState.Loading -> {
                CircularProgressIndicator()
+                isLoading=true
             }
 
             is ApiState.Success -> {
+                isLoading=false
                 if (input.isEmpty()) {
 
 
 
                     Box(modifier = Modifier.fillMaxSize()) {
                         Text("List is empty :)")
+                        SearchErrorBox()
 
                     }
                 } else if (currentState.data.isEmpty() && input.length >= 3) {
@@ -165,5 +183,125 @@ fun SearchScreen(
 
 
 }
+//val colors = MaterialTheme.colorScheme
+//
+//Column(
+//modifier = Modifier
+//.fillMaxSize()
+//.background(colors.background)
+//) {
+//
+//    /* Top Bar */
+//    Box(
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .height(56.dp),
+//        contentAlignment = Alignment.Center
+//    ) {
+//
+//        Icon(
+//            imageVector = Icons.Default.ArrowBack,
+//            contentDescription = "Back",
+//            tint = colors.onBackground,
+//            modifier = Modifier
+//                .align(Alignment.CenterStart)
+//                .padding(start = 16.dp)
+//                .clickable { onBackClick() }
+//        )
+//
+//        Text(
+//            text = "Search",
+//            fontSize = 18.sp,
+//            fontWeight = FontWeight.SemiBold,
+//            color = colors.onBackground
+//        )
+//    }
+//
+//    Spacer(modifier = Modifier.height(16.dp))
+//
+//    /* Search Box */
+//    Row(
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .height(48.dp)
+//            .padding(horizontal = 16.dp)
+//            .background(
+//                color = colors.surface,
+//                shape = RoundedCornerShape(24.dp)
+//            ),
+//        verticalAlignment = Alignment.CenterVertically
+//    ) {
+//
+//        Icon(
+//            imageVector = Icons.Default.Search,
+//            contentDescription = "Search",
+//            tint = colors.onSurface.copy(alpha = 0.6f),
+//            modifier = Modifier.padding(start = 12.dp)
+//        )
+//
+//        TextField(
+//            value = "",
+//            onValueChange = {},
+//            placeholder = {
+//                Text(
+//                    text = "Search movies",
+//                    color = colors.onSurface.copy(alpha = 0.6f),
+//                    fontSize = 14.sp
+//                )
+//            },
+//            singleLine = true,
+//            colors = TextFieldDefaults.textFieldColors(
+//                containerColor = Color.Transparent,
+//                focusedIndicatorColor = Color.Transparent,
+//                unfocusedIndicatorColor = Color.Transparent,
+//                cursorColor = colors.primary,
+//                textColor = colors.onSurface
+//            ),
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(start = 8.dp)
+//        )
+//    }
+//}
+@Composable
+fun SearchErrorBox(
+    modifier: Modifier = Modifier,
 
+) {
+    val colors = MaterialTheme.colorScheme
+    Spacer(modifier = Modifier.width(20.dp))
+    Row(
+        modifier = modifier
+
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+        , horizontalArrangement = Arrangement.Center
+    ) {
+
+        Image(
+            painter = painterResource(id=R.drawable.ic_error),
+            contentDescription = null,
+            modifier = Modifier.size(28.dp)
+        )
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.No_result_found),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.onSurface
+//                , fontStyle = MaterialTheme.typography.labelLarge
+            )
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            Text(
+                text = stringResource(R.string.please_try_again),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant
+            )
+        }
+    }
+}
 

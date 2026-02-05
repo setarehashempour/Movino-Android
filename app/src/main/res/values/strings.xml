@@ -7,4 +7,9 @@
     <string name="writer">Writers</string>
     <string name="Actors">Actors</string>
     <string name="Search">Search</string>
+    <string name="Search_Movies">Search Movies</string>
+    <string name="No_result_found">No result found</string>
+    <string name="try_a_different_search_term">try a different search term</string>
+    <string name="something_went_wrong">something went wrong</string>
+    <string name="please_try_again">please try again.</string>
 </resources>
