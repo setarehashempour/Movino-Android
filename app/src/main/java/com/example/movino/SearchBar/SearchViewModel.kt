@@ -40,6 +40,8 @@ class SearchViewModel() : ViewModel() {
     private val _isPaginating = MutableStateFlow(false)
     val isPaginating = _isPaginating.asStateFlow()
     private val searchApi = SearchApi(client)
+    private var _isLoading = MutableStateFlow(false)
+    val isLoading=_isLoading.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -78,7 +80,10 @@ class SearchViewModel() : ViewModel() {
 
 
     fun searchQuery(query: String) {
-        searchQuery.value = query
+
+            searchQuery.value = query
+
+
 
     }
 
@@ -92,6 +97,7 @@ class SearchViewModel() : ViewModel() {
         job = viewModelScope.launch {
 
             if (!isLoadMore) {
+                _isLoading.value=true
                 _movieState.value = ApiState.Loading
             }
             try {
@@ -114,12 +120,17 @@ class SearchViewModel() : ViewModel() {
                 if (isLoadMore) {
                     currentPage++
                     _isPaginating.value = false
+                }else {
+                _isLoading.value=false
                 }
             } catch (e: Exception) {
                 val errorType = getErrorType(e)
                 _movieState.value = ApiState.Failure(errorType.message)
                 if (isLoadMore) {
                     _isPaginating.value = false
+
+                }else{
+                    _isLoading.value=false
                 }
             }
         }

@@ -1,6 +1,5 @@
 package com.example.movino.SearchBar
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,7 +52,7 @@ fun SearchScreen(
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val isPaginating by viewModel.isPaginating.collectAsStateWithLifecycle()
     val colors = MaterialTheme.colorScheme
-    var isLoading: Boolean = false
+    var isLoading = viewModel.isLoading.collectAsStateWithLifecycle()
 
 
     LaunchedEffect(state) {
@@ -74,6 +73,7 @@ fun SearchScreen(
             .background(colors.background)
             .padding(horizontal = 20.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally
+
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -107,12 +107,19 @@ fun SearchScreen(
                 viewModel.searchQuery((newValue))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.Search)) },
+            placeholder = {
+                Text(
+                    stringResource(R.string.Search),
+                    color = colors.onBackground
+                )
+            },
             trailingIcon = {
-                if (isLoading) {
+                if (isLoading.value) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(18.dp), strokeWidth = 2.dp
                     )
+
+
                 }
             },
             colors = TextFieldDefaults.colors(
@@ -127,8 +134,9 @@ fun SearchScreen(
                 Icon(
                     painter = painterResource(id = R.drawable.leading_home),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.size(24.dp)
+
                 )
             }
 
@@ -139,17 +147,23 @@ fun SearchScreen(
 
         when (val currentState = state) {
             is ApiState.Loading -> {
-                CircularProgressIndicator()
-                isLoading = true
+                CircularProgressIndicator(
+                    modifier = Modifier.padding(
+                        start = 50.dp,
+                        end = 50.dp,
+                        top = 300.dp,
+                        bottom = 50.dp
+                    )
+                )
+
             }
 
             is ApiState.Success -> {
-                isLoading = false
+
                 if (input.isEmpty()) {
 
 
                     Box(modifier = Modifier.fillMaxSize()) {
-
 
 
                     }
@@ -175,90 +189,11 @@ fun SearchScreen(
             }
         }
     }
-
-
 }
 
-//val colors = MaterialTheme.colorScheme
-//
-//Column(
-//modifier = Modifier
-//.fillMaxSize()
-//.background(colors.background)
-//) {
-//
-//    /* Top Bar */
-//    Box(
-//        modifier = Modifier
-//            .fillMaxWidth()
-//            .height(56.dp),
-//        contentAlignment = Alignment.Center
-//    ) {
-//
-//        Icon(
-//            imageVector = Icons.Default.ArrowBack,
-//            contentDescription = "Back",
-//            tint = colors.onBackground,
-//            modifier = Modifier
-//                .align(Alignment.CenterStart)
-//                .padding(start = 16.dp)
-//                .clickable { onBackClick() }
-//        )
-//
-//        Text(
-//            text = "Search",
-//            fontSize = 18.sp,
-//            fontWeight = FontWeight.SemiBold,
-//            color = colors.onBackground
-//        )
-//    }
-//
-//    Spacer(modifier = Modifier.height(16.dp))
-//
-//    /* Search Box */
-//    Row(
-//        modifier = Modifier
-//            .fillMaxWidth()
-//            .height(48.dp)
-//            .padding(horizontal = 16.dp)
-//            .background(
-//                color = colors.surface,
-//                shape = RoundedCornerShape(24.dp)
-//            ),
-//        verticalAlignment = Alignment.CenterVertically
-//    ) {
-//
-//        Icon(
-//            imageVector = Icons.Default.Search,
-//            contentDescription = "Search",
-//            tint = colors.onSurface.copy(alpha = 0.6f),
-//            modifier = Modifier.padding(start = 12.dp)
-//        )
-//
-//        TextField(
-//            value = "",
-//            onValueChange = {},
-//            placeholder = {
-//                Text(
-//                    text = "Search movies",
-//                    color = colors.onSurface.copy(alpha = 0.6f),
-//                    fontSize = 14.sp
-//                )
-//            },
-//            singleLine = true,
-//            colors = TextFieldDefaults.textFieldColors(
-//                containerColor = Color.Transparent,
-//                focusedIndicatorColor = Color.Transparent,
-//                unfocusedIndicatorColor = Color.Transparent,
-//                cursorColor = colors.primary,
-//                textColor = colors.onSurface
-//            ),
-//            modifier = Modifier
-//                .fillMaxWidth()
-//                .padding(start = 8.dp)
-//        )
-//    }
-//}
+
+
+
 @Composable
 fun SearchErrorBox(
     modifier: Modifier = Modifier,
@@ -269,15 +204,22 @@ fun SearchErrorBox(
     Row(
         modifier = modifier
 
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Absolute.Center
+
     ) {
 
-        Image(
+        Icon(
             painter = painterResource(id = R.drawable.ic_error),
             contentDescription = null,
-            modifier = Modifier.size(28.dp)
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier
+                .height(48.dp)
+                .width(48.dp)
+
         )
+
 
         Spacer(modifier = Modifier.width(10.dp))
 
@@ -289,11 +231,11 @@ fun SearchErrorBox(
 //                , fontStyle = MaterialTheme.typography.labelLarge
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(15.dp))
 
             Text(
                 text = stringResource(R.string.please_try_again),
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.onBackground
             )
         }
@@ -307,37 +249,43 @@ fun SearchNotResultBox(
     ) {
     val colors = MaterialTheme.colorScheme
     Spacer(modifier = Modifier.width(20.dp))
-    Row(
-        modifier = modifier
 
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
-    ) {
+        Row(
+            modifier = modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_search),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier
+                    .height(48.dp)
+                    .width(48.dp)
 
-        Image(
-            painter = painterResource(id = R.drawable.ic_search),
-            contentDescription = null,
-            modifier = Modifier.size(28.dp)
-        )
-
-        Spacer(modifier = Modifier.width(10.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.No_result_found),
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.onBackground
-//                , fontStyle = MaterialTheme.typography.labelLarge
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
 
-            Text(
-                text = stringResource(R.string.try_a_different_search_term),
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.onBackground
-            )
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.No_result_found),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.onBackground
+
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    text = stringResource(R.string.try_a_different_search_term),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onBackground
+                )
+            }
         }
     }
-}
+
 
