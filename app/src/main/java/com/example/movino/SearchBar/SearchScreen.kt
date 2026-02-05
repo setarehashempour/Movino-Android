@@ -223,7 +223,7 @@ fun SearchErrorBox(
 
         Spacer(modifier = Modifier.width(10.dp))
 
-        Column(modifier = Modifier.weight(1f)) {
+        Column() {
             Text(
                 text = stringResource(R.string.something_went_wrong),
                 style = MaterialTheme.typography.labelLarge,
@@ -269,7 +269,7 @@ fun SearchNotResultBox(
 
             Spacer(modifier = Modifier.width(10.dp))
 
-            Column(modifier = Modifier.weight(1f)) {
+            Column() {
                 Text(
                     text = stringResource(R.string.No_result_found),
                     style = MaterialTheme.typography.labelLarge,
