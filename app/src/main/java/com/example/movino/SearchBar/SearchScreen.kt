@@ -52,7 +52,7 @@ fun SearchScreen(
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val isPaginating by viewModel.isPaginating.collectAsStateWithLifecycle()
     val colors = MaterialTheme.colorScheme
-    var isLoading = viewModel.isLoading.collectAsStateWithLifecycle()
+    val isLoading = viewModel.isLoading.collectAsStateWithLifecycle()
 
 
     LaunchedEffect(state) {
@@ -109,7 +109,7 @@ fun SearchScreen(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text(
-                    stringResource(R.string.Search),
+                    stringResource(R.string.Search_movies),
                     color = colors.onBackground
                 )
             },
@@ -145,7 +145,7 @@ fun SearchScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
 
-        when (val currentState = state) {
+        when (state) {
             is ApiState.Loading -> {
                 CircularProgressIndicator(
                     modifier = Modifier.padding(
@@ -167,15 +167,15 @@ fun SearchScreen(
 
 
                     }
-                } else if (currentState.data.isEmpty() && input.length >= 3) {
+                } else if (state.data.isEmpty() && input.length >= 3) {
                     SearchNotResultBox()
 
 
-                } else if (currentState.data.isNotEmpty()) {
+                } else if (state.data.isNotEmpty()) {
 
 
                     SearchMovieList(
-                        currentState.data,
+                        state.data,
                         navController,
                         onLoadMore = { viewModel.loadNextPage() },
                         isPaginating = isPaginating
@@ -184,14 +184,12 @@ fun SearchScreen(
             }
 
             is ApiState.Failure -> {
-                currentState.errorMessage
+                state.errorMessage
                 SearchErrorBox()
             }
         }
     }
 }
-
-
 
 
 @Composable
@@ -228,7 +226,7 @@ fun SearchErrorBox(
                 text = stringResource(R.string.something_went_wrong),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.onBackground
-//                , fontStyle = MaterialTheme.typography.labelLarge
+
             )
 
             Spacer(modifier = Modifier.height(15.dp))
@@ -250,42 +248,42 @@ fun SearchNotResultBox(
     val colors = MaterialTheme.colorScheme
     Spacer(modifier = Modifier.width(20.dp))
 
-        Row(
-            modifier = modifier
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_search),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier
-                    .height(48.dp)
-                    .width(48.dp)
+    Row(
+        modifier = modifier
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            painter = painterResource(id = R.drawable.ic_search),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier
+                .height(48.dp)
+                .width(48.dp)
+
+        )
+
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Column() {
+            Text(
+                text = stringResource(R.string.No_result_found),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.onBackground
 
             )
 
+            Spacer(modifier = Modifier.height(12.dp))
 
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Column() {
-                Text(
-                    text = stringResource(R.string.No_result_found),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.onBackground
-
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    text = stringResource(R.string.try_a_different_search_term),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onBackground
-                )
-            }
+            Text(
+                text = stringResource(R.string.try_a_different_search_term),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onBackground
+            )
         }
     }
+}
 
 

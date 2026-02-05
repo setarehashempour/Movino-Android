@@ -16,12 +16,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 
-sealed class SearchState {
-    object Idle : SearchState()
-    data class Content(val movies: List<Movies>) : SearchState()
-    object Loading : SearchState()
-    data class Error(val message: String) : SearchState()
-}
+
 
 @OptIn(FlowPreview::class)
 class SearchViewModel() : ViewModel() {
@@ -34,14 +29,13 @@ class SearchViewModel() : ViewModel() {
     private var hasMoreData = true
     private var currentPage = 1
     private val pageSize = 10
-    private val _searchState = MutableStateFlow<SearchState>(SearchState.Idle)
-    val searchState = _searchState.asStateFlow()
+
     private val searchQuery = MutableStateFlow("")
     private val _isPaginating = MutableStateFlow(false)
     val isPaginating = _isPaginating.asStateFlow()
     private val searchApi = SearchApi(client)
     private var _isLoading = MutableStateFlow(false)
-    val isLoading=_isLoading.asStateFlow()
+    val isLoading = _isLoading.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -54,35 +48,34 @@ class SearchViewModel() : ViewModel() {
 
         }
     }
+
     private fun handleSearchQuery(query: String) {
-            when {
-                query.isEmpty() -> {
-                    _movieState.value = ApiState.Success(emptyList())
-                    allMoviesList.clear()
-                    currentPage = 1
-                    hasMoreData = true
-                }
+        when {
+            query.isEmpty() -> {
+                _movieState.value = ApiState.Success(emptyList())
+                allMoviesList.clear()
+                currentPage = 1
+                hasMoreData = true
+            }
 
-                query.length < 3 -> {
-                    _movieState.value = ApiState.Success(emptyList())
-                    allMoviesList.clear()
-                }
+            query.length < 3 -> {
+                _movieState.value = ApiState.Success(emptyList())
+                allMoviesList.clear()
+            }
 
-                else -> {
-                    allMoviesList.clear()
-                    currentPage = 1
-                    hasMoreData = true
-                    loadMovies(query)
-                }
+            else -> {
+                allMoviesList.clear()
+                currentPage = 1
+                hasMoreData = true
+                loadMovies(query)
             }
         }
-
+    }
 
 
     fun searchQuery(query: String) {
 
-            searchQuery.value = query
-
+        searchQuery.value = query
 
 
     }
@@ -97,7 +90,7 @@ class SearchViewModel() : ViewModel() {
         job = viewModelScope.launch {
 
             if (!isLoadMore) {
-                _isLoading.value=true
+                _isLoading.value = true
                 _movieState.value = ApiState.Loading
             }
             try {
@@ -107,7 +100,7 @@ class SearchViewModel() : ViewModel() {
                     limit = pageSize
                 )
                 val newMovies = response.data
-                val filterMovies=newMovies.filter { movie->
+                val filterMovies = newMovies.filter { movie ->
                     movie.hasCompleteInfo()
                 }
                 if (!isLoadMore) {
@@ -120,8 +113,8 @@ class SearchViewModel() : ViewModel() {
                 if (isLoadMore) {
                     currentPage++
                     _isPaginating.value = false
-                }else {
-                _isLoading.value=false
+                } else {
+                    _isLoading.value = false
                 }
             } catch (e: Exception) {
                 val errorType = getErrorType(e)
@@ -129,8 +122,8 @@ class SearchViewModel() : ViewModel() {
                 if (isLoadMore) {
                     _isPaginating.value = false
 
-                }else{
-                    _isLoading.value=false
+                } else {
+                    _isLoading.value = false
                 }
             }
         }
@@ -142,27 +135,22 @@ class SearchViewModel() : ViewModel() {
     }
 
 
-        //    fun retrySearch() {
-//        job?.cancel()
-//        if (searchQuery.value.isNotEmpty()) {
-//            loadMovies(searchQuery.value)
-//        }
-//    }
-        fun retrySearch() {
-            loadMovies(searchQuery.value)
-        }
 
-
-        fun clearSearch() {
-            searchQuery.value = ""
-            allMoviesList.clear()
-            currentPage = 1
-            hasMoreData = true
-            _movieState.value = ApiState.Success(emptyList())
-        }
-
-        override fun onCleared() {
-            super.onCleared()
-            job?.cancel()
-        }
+    fun retrySearch() {
+        loadMovies(searchQuery.value)
     }
+
+
+    fun clearSearch() {
+        searchQuery.value = ""
+        allMoviesList.clear()
+        currentPage = 1
+        hasMoreData = true
+        _movieState.value = ApiState.Success(emptyList())
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        job?.cancel()
+    }
+}
