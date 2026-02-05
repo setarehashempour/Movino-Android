@@ -53,7 +53,7 @@ fun SearchScreen(
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val isPaginating by viewModel.isPaginating.collectAsStateWithLifecycle()
     val colors = MaterialTheme.colorScheme
-var isLoading: Boolean=false
+    var isLoading: Boolean = false
 
 
     LaunchedEffect(state) {
@@ -62,17 +62,18 @@ var isLoading: Boolean=false
                 errorType = ErrorType.CustomError(
                     state.errorMessage
                 ),
-                retryAction = { viewModel.retrySearch()}
+                retryAction = { viewModel.retrySearch() }
             )
         }
     }
+
     Column(
         verticalArrangement = Arrangement.Top,
         modifier = modifier
             .fillMaxSize()
             .background(colors.background)
-            .padding(horizontal = 20.dp, vertical = 40.dp)
-        , horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 20.dp, vertical = 40.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -101,15 +102,16 @@ var isLoading: Boolean=false
         Spacer(modifier = Modifier.height(20.dp))
         OutlinedTextField(
             value = input,
-            onValueChange = { newValue->input = newValue
-                            viewModel.searchQuery((newValue))},
+            onValueChange = { newValue ->
+                input = newValue
+                viewModel.searchQuery((newValue))
+            },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.Search)) },
             trailingIcon = {
-                if(isLoading){
+                if (isLoading) {
                     CircularProgressIndicator(
-                        modifier= Modifier.size(18.dp)
-                        , strokeWidth = 2.dp
+                        modifier = Modifier.size(18.dp), strokeWidth = 2.dp
                     )
                 }
             },
@@ -132,29 +134,28 @@ var isLoading: Boolean=false
 
 
         )
+        Spacer(modifier = Modifier.height(20.dp))
 
 
         when (val currentState = state) {
             is ApiState.Loading -> {
-               CircularProgressIndicator()
-                isLoading=true
+                CircularProgressIndicator()
+                isLoading = true
             }
 
             is ApiState.Success -> {
-                isLoading=false
+                isLoading = false
                 if (input.isEmpty()) {
 
 
-
                     Box(modifier = Modifier.fillMaxSize()) {
-                        Text("List is empty :)")
-                        SearchErrorBox()
+
+
 
                     }
                 } else if (currentState.data.isEmpty() && input.length >= 3) {
+                    SearchNotResultBox()
 
-//                    EmptyResultsMessage()
-                    Text("not found :)")
 
                 } else if (currentState.data.isNotEmpty()) {
 
@@ -162,7 +163,7 @@ var isLoading: Boolean=false
                     SearchMovieList(
                         currentState.data,
                         navController,
-                        onLoadMore = { viewModel.loadNextPage()},
+                        onLoadMore = { viewModel.loadNextPage() },
                         isPaginating = isPaginating
                     )
                 }
@@ -170,18 +171,14 @@ var isLoading: Boolean=false
 
             is ApiState.Failure -> {
                 currentState.errorMessage
-                snackbarManager.showError(
-                    errorType = ErrorType.CustomError(
-                        state.errorMessage
-                    ),
-                    retryAction = { viewModel.retrySearch()}
-                )
+                SearchErrorBox()
             }
         }
     }
 
 
 }
+
 //val colors = MaterialTheme.colorScheme
 //
 //Column(
@@ -266,19 +263,59 @@ var isLoading: Boolean=false
 fun SearchErrorBox(
     modifier: Modifier = Modifier,
 
-) {
+    ) {
     val colors = MaterialTheme.colorScheme
     Spacer(modifier = Modifier.width(20.dp))
     Row(
         modifier = modifier
 
             .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-        , horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
     ) {
 
         Image(
-            painter = painterResource(id=R.drawable.ic_error),
+            painter = painterResource(id = R.drawable.ic_error),
+            contentDescription = null,
+            modifier = Modifier.size(28.dp)
+        )
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.something_went_wrong),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.onBackground
+//                , fontStyle = MaterialTheme.typography.labelLarge
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = stringResource(R.string.please_try_again),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onBackground
+            )
+        }
+    }
+}
+
+@Composable
+fun SearchNotResultBox(
+    modifier: Modifier = Modifier,
+
+    ) {
+    val colors = MaterialTheme.colorScheme
+    Spacer(modifier = Modifier.width(20.dp))
+    Row(
+        modifier = modifier
+
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+    ) {
+
+        Image(
+            painter = painterResource(id = R.drawable.ic_search),
             contentDescription = null,
             modifier = Modifier.size(28.dp)
         )
@@ -289,16 +326,16 @@ fun SearchErrorBox(
             Text(
                 text = stringResource(R.string.No_result_found),
                 style = MaterialTheme.typography.labelLarge,
-                color = colors.onSurface
+                color = colors.onBackground
 //                , fontStyle = MaterialTheme.typography.labelLarge
             )
 
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = stringResource(R.string.please_try_again),
+                text = stringResource(R.string.try_a_different_search_term),
                 style = MaterialTheme.typography.labelSmall,
-                color = colors.onSurfaceVariant
+                color = colors.onBackground
             )
         }
     }
