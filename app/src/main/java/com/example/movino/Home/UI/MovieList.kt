@@ -38,6 +38,10 @@ fun MovieList(movies : List<Movies>, navController: NavController,onLoadMore: ()
               isPaginating: Boolean) {
 
     LazyColumn {
+        item {
+            TrendingMoviesRow(movies = movies)
+            Spacer(modifier = Modifier.height(20.dp))}
+
         itemsIndexed(items = movies, key = { _, item -> item.id }) {  index, movie ->
             if (index == movies.lastIndex) {
                 LaunchedEffect(Unit) {

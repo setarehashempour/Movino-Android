@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,7 +42,7 @@ fun MainHomeScreen(
     val moviesViewModel: MovieViewModel = viewModel()
     val movieState by moviesViewModel.state.collectAsStateWithLifecycle()
     val genreState by moviesViewModel.genreState.collectAsStateWithLifecycle()
-    var selectedGenreName by remember { mutableStateOf<String?>(null) }
+    var selectedGenreName by rememberSaveable { mutableStateOf<String?>(null) }
     var isLoadingFilter by remember { mutableStateOf(false) }
     val isPaginating by moviesViewModel.isPaginating.collectAsStateWithLifecycle()
 
@@ -103,7 +104,7 @@ fun MainHomeScreen(
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         when (val g = genreState) {
             is ApiState.Loading -> {}
             is ApiState.Failure -> {}
@@ -114,13 +115,15 @@ fun MainHomeScreen(
 
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         when (val s = movieState) {
             is ApiState.Loading -> {
                 Row(
                     modifier = Modifier.fillMaxWidth()
-                        .padding(top = 300.dp),
+                        .weight(1f)
+                        .padding(top = 300.dp)
+                    ,
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
 
@@ -138,12 +141,13 @@ fun MainHomeScreen(
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
-                Spacer(modifier = Modifier.height(10.dp))
-                TrendingMoviesRow(movies = s.data)
-                Spacer(modifier = Modifier.height(20.dp))
+               // Spacer(modifier = Modifier.height(10.dp))
+                //TrendingMoviesRow(movies = s.data)
+
                 if (isLoadingFilter) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth()
+                            .weight(1f),
                         horizontalArrangement = Arrangement.Center
                     ) {
                         CircularProgressIndicator()
