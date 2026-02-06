@@ -23,6 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +40,7 @@ import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.Home.UI.MovieItem
 import com.example.movino.R
 import com.example.movino.splash.Detail
+import kotlinx.coroutines.delay
 
 @Composable
 fun SearchMovieList(
@@ -45,20 +50,23 @@ fun SearchMovieList(
     isPaginating: Boolean
 ) {
     val lazyListState = rememberLazyListState()
-
+    var hasTriggeredLoadMore by remember { mutableStateOf(false) }
 
     LaunchedEffect(lazyListState) {
         snapshotFlow { lazyListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
             .collect { lastVisibleIndex ->
-                if (lastVisibleIndex == movies.size - 1 && !isPaginating) {
+                if (lastVisibleIndex == movies.size - 1 && !isPaginating && !hasTriggeredLoadMore) {
+                    hasTriggeredLoadMore = true
                     onLoadMore()
+                    delay(1000)
+                    hasTriggeredLoadMore = false
                 }
             }
     }
 
     LazyColumn(state = lazyListState) {
         items(
-            items = movies,
+            items = movies.distinctBy { it.id },
             key = { movie -> movie.id }
         ) { movie ->
             MovieItem(

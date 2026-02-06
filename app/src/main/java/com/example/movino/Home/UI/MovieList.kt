@@ -55,7 +55,7 @@ fun MovieList(
     }
 
     LazyColumn(state = lazyListState) {
-        item(key = "trending_row") {
+        item() {
             if (movies.isNotEmpty()) {
                 TrendingMoviesRow(movies = movies)
                 Spacer(modifier = Modifier.height(20.dp))
