@@ -34,7 +34,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.movino.Home.Home.Data.ApiState
-import com.example.movino.Home.UI.MovieList
 import com.example.movino.R
 import com.example.movino.error.ErrorType
 import com.example.movino.error.SnackbarManager
@@ -142,7 +141,7 @@ fun SearchScreen(
                 } else if (currentState.data.isNotEmpty()) {
 
 
-                    MovieList(
+                    SearchMovieList(
                         currentState.data,
                         navController,
                         onLoadMore = { viewModel.loadNextPage()},
