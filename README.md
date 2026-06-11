@@ -27,6 +27,16 @@ The application is built using the industry-standard Android development stack:
 
 ---
 
+## 📸 Screenshots & Demo
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7ab827e9-4781-48f0-aa8e-81755e511e57" width="250" title="Home Screen" alt="home">
+  <img src="https://github.com/user-attachments/assets/6b77544a-e878-4225-bb6f-06f287eed30f" width="250" title="Search Screen" alt="search">
+  <img src="https://github.com/user-attachments/assets/22449c5b-8eda-43c5-9ed5-60152c8267cc" width="250" title="Detail Screen" alt="detail">
+</p>
+
+---
+
 ## 📦 Installation & Setup
 
 To run this project locally, clone the repository and open it in Android Studio:
