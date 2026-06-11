@@ -4,14 +4,15 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.example.movino.Home.Data.MovieList.initClient
-import com.example.movino.Home.Home.Data.ApiState
 import com.example.movino.api.DetailApi
 import com.example.movino.error.getErrorType
-import com.example.movino.splash.Detail
+import com.example.movino.home.data.ApiState
+import com.example.movino.home.data.movieList.initClient
+import com.example.movino.rout.Detail
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+
 class DetailViewModel(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {

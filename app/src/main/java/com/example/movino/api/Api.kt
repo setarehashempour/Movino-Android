@@ -1,9 +1,9 @@
 package com.example.movino.api
 
-import com.example.movino.Home.Data.GenreList.Genres
-import com.example.movino.Home.Data.MovieList.MovieResponse
-import com.example.movino.Home.Data.MovieList.Movies
 import com.example.movino.detail.data.Details
+import com.example.movino.home.data.genreList.Genres
+import com.example.movino.home.data.movieList.MovieResponse
+import com.example.movino.home.data.movieList.Movies
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -13,8 +13,8 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 
 
-class MovieApi(private val client : HttpClient){
-    suspend fun getMovie(page: Int, limit: Int = 10):List<Movies>{
+class MovieApi(private val client: HttpClient) {
+    suspend fun getMovie(page: Int, limit: Int = 10): List<Movies> {
 
         val response = client.get("/api/v1/movies")
         {
@@ -38,8 +38,9 @@ class DetailApi(private val client: HttpClient) {
         return bodyOrThrow(response)
     }
 }
+
 class SearchApi(private val client: HttpClient) {
-    suspend fun getSearch(query: String,page: Int=1, limit: Int = 20): MovieResponse {
+    suspend fun getSearch(query: String, page: Int = 1, limit: Int = 20): MovieResponse {
         val response = client.get("/api/v1/movies?") {
             parameter("q", query)
             parameter("page", page)

@@ -27,6 +27,7 @@ fun MySnackbar(
                 result == SnackbarResult.ActionPerformed -> {
                     onRetry()
                 }
+
                 else -> {
                     onDismiss()
                 }

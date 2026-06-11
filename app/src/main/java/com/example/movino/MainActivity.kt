@@ -12,15 +12,15 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.movino.Home.UI.MainHomeScreen
-import com.example.movino.SearchBar.SearchScreen
-import com.example.movino.detail.MainDetailScreen
+import com.example.movino.detail.ui.MainDetailScreen
 import com.example.movino.error.MySnackbar
 import com.example.movino.error.SnackbarManager
-import com.example.movino.splash.Detail
-import com.example.movino.splash.Home
-import com.example.movino.splash.Search
-import com.example.movino.splash.Splash
+import com.example.movino.home.ui.MainHomeScreen
+import com.example.movino.rout.Detail
+import com.example.movino.rout.Home
+import com.example.movino.rout.Search
+import com.example.movino.rout.Splash
+import com.example.movino.searchBar.SearchScreen
 import com.example.movino.splash.SplashScreen
 import com.example.movino.ui.theme.MovinoTheme
 
@@ -59,12 +59,12 @@ class MainActivity : ComponentActivity() {
                                 snackbarManager = snackbarManager
                             )
                         }
-                        composable < Detail>{
+                        composable<Detail> {
                             MainDetailScreen(
                                 navController = navController,
                             )
                         }
-                        composable < Search>{
+                        composable<Search> {
                             SearchScreen(
                                 navController = navController,
                                 snackbarManager = snackbarManager
