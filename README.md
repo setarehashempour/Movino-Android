@@ -22,7 +22,7 @@ The application is built using the industry-standard Android development stack:
 * **Language:** Kotlin
 * **Asynchronous Programming:** Kotlin Coroutines & Flow for handling background network operations smoothly.
 * **Networking:** Retrofit & OkHttp for REST API consumption and JSON parsing.
-* **Image Loading:** Coil (or Glide - *Note: update this based on what you used*) for efficient and cached image loading.
+* **Image Loading:** Coil for efficient and cached image loading.
 * **UI Components:** ViewBinding / Material Design components.
 
 ---
@@ -33,4 +33,4 @@ To run this project locally, clone the repository and open it in Android Studio:
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/setarehashempour/Movino-App.git](https://github.com/setarehashempour/Movino-App.git)
+   git clone https://github.com/setarehashempour/Movino-App.git
