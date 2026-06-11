@@ -1,6 +1,6 @@
 # Movino (Movie & Series Android Application)
 
-**Movino** is a native Android application designed to browse, search, and discover movies and series using a remote REST API. This project was developed as the **Capstone Project** during the **Cupcake 6 Intensive Internship Program** at Part Software Company.
+**Movino** is a native Android application designed to browse, search, and discover movies and series using a remote REST API. This project was developed as the **Final Project** during the **Cupcake 6** at Part Software Group.
 
 The primary focus of this project was to implement modern Android development practices, clean architecture, and clean code principles in a practical, real-world scenario.
 
@@ -20,11 +20,9 @@ The primary focus of this project was to implement modern Android development pr
 The application is built using the industry-standard Android development stack:
 
 * **Language:** Kotlin
-* **Architecture:** MVVM (Model-View-ViewModel) pattern for clear separation of concerns and maintainability.
 * **Asynchronous Programming:** Kotlin Coroutines & Flow for handling background network operations smoothly.
 * **Networking:** Retrofit & OkHttp for REST API consumption and JSON parsing.
 * **Image Loading:** Coil (or Glide - *Note: update this based on what you used*) for efficient and cached image loading.
-* **Dependency Injection:** Hilt (or Koin - *Note: update this based on what you used*) for decoupled and testable components.
 * **UI Components:** ViewBinding / Material Design components.
 
 ---
